@@ -1,19 +1,19 @@
 {
-  "name": "project-infrastructure",
+  "name": "project-infrastructure-marketplace",
+  "owner": {
+    "name": "qzhqzh"
+  },
   "metadata": {
-    "description": "项目基础设施 skill — 初始化、脚手架、审计和维护团队工程标准",
-    "version": "1.0.0",
-    "author": "平台工程组",
-    "license": "MIT"
+    "description": "团队工程标准管理和项目脚手架生成"
   },
   "plugins": [
     {
       "name": "project-infrastructure",
-      "description": "团队工程标准管理和项目脚手架生成",
-      "source": "./",
+      "description": "初始化、脚手架化、审计和维护项目基础设施",
+      "source": "./project-infrastructure",
       "strict": false,
       "skills": [
-        "./project-infrastructure"
+        "."
       ]
     }
   ]
