@@ -1,0 +1,56 @@
+# 入职指南
+
+欢迎加入 **{{team_name}}** 团队！
+
+## 前置条件
+
+{{prerequisites}}
+
+## 搭建清单
+
+- [ ] {{setup_steps}}
+
+## 第一周
+
+### 第 1 天 — 环境搭建
+1. 按照上方的搭建清单操作
+2. 加入我们的频道：{{slack_channel}}
+3. 向你的入职导师打招呼
+
+### 第 2-3 天 — 首次贡献
+{{first_task}}
+
+### 第 4-5 天 — 深入
+按顺序阅读以下文档：
+{{key_docs}}
+
+## 常见错误
+
+{{critical_pitfalls}}
+
+## Git 工作流
+
+{{branching_strategy}}
+
+### 提交消息
+
+{{commit_style_examples}}
+
+## 代码审查流程
+
+- 所有 PR 至少需要 {{required_reviews}} 个批准
+- CI 必须在合并前通过所有必需检查
+- 风格要求参见 [编码规范](CODING-STANDARDS.md)
+
+## 找谁帮忙
+
+| 需要帮助的内容       | 联系人 / 渠道         |
+|---------------------|-----------------------|
+| 技术决策             | {{team_lead}}         |
+| 一般问题             | {{slack_channel}}     |
+| 入职导师             | {{buddy_system}}      |
+| 基础设施问题         | {{team_lead}}         |
+
+## 术语表
+
+{{glossary_entries}}

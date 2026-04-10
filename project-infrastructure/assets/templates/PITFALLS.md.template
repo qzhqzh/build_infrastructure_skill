@@ -1,0 +1,47 @@
+# 已知踩坑
+
+本文档记录了本项目的已知踩坑 — 团队反复犯过的错误。
+
+> 此文件从 `.infrastructure/team.yml` **自动生成**。请勿直接编辑。
+> 如需添加或修改踩坑，请更新 `team.yml` 后重新运行 `infrastructure docs`。
+
+## 严重（必须遵守）
+
+{{critical_pitfalls}}
+
+## 警告（建议遵守）
+
+{{warning_pitfalls}}
+
+---
+
+## 如何添加新踩坑
+
+当团队遇到新的重复性错误时：
+
+1. 识别模式 — 大家在做什么错误操作？
+2. 确定修复 — 应该怎么做？
+3. 添加到 `.infrastructure/team.yml`：
+
+```yaml
+pitfalls:
+  - rule: "不要做 X"
+    reason: "为什么 X 是问题"
+    alternative: "应该做 Y"
+    severity: critical  # 或 warning
+    category: <分类>
+```
+
+4. 重新运行 `infrastructure docs` 重新生成本文件
+
+## 分类
+
+| 分类               | 说明                                     |
+|--------------------|------------------------------------------|
+| `security`         | 漏洞、密钥、认证                         |
+| `reliability`      | 崩溃、goroutine 泄漏、死锁               |
+| `performance`      | N+1 查询、内存泄漏、延迟                 |
+| `api-design`       | 错误状态码、不一致的错误响应             |
+| `data-integrity`   | 部分写入、竞态条件                       |
+| `testing`          | 不稳定测试、不可测试的代码               |
+| `other`            | 一般性工程错误                           |

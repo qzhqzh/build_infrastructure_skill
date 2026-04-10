@@ -1,0 +1,62 @@
+# 团队基础设施配置
+# 编辑此文件定义团队工程标准。
+# 变更后运行 `infrastructure docs` 重新生成文档。
+
+team:
+  name: ""
+  lead: ""
+  slack_channel: ""
+
+tech_stack:
+  languages: []
+  frameworks: []
+  database: []
+  infra: []
+  testing: []
+
+conventions:
+  naming:
+    variables: camelCase
+    constants: UPPER_SNAKE_CASE
+    types: PascalCase
+    files: kebab-case
+    packages: lowercase
+  branching:
+    strategy: trunk-based
+    main_branch: main
+    feature_prefix: feat/
+    max_branch_age_days: 3
+  commit_style:
+    format: conventional-commits
+    types: [feat, fix, docs, refactor, test, chore, perf]
+    scope_required: true
+    max_subject_length: 72
+  code_style: {}
+  directory_layout: ""
+
+design_patterns:
+  architecture: ""
+  preferred: []
+  avoid: []
+
+pitfalls:
+  - rule: ""
+    reason: ""
+    alternative: ""
+    severity: critical
+    category: ""
+
+ci_cd:
+  pipeline_tool: ""
+  required_checks: []
+  branch_protection: {}
+  deployment: {}
+
+onboarding:
+  setup_steps: []
+  key_docs:
+    - ARCHITECTURE.md
+    - CODING-STANDARDS.md
+    - PITFALLS.md
+  buddy_system: true
+  first_task: ""

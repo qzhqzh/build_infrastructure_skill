@@ -1,0 +1,193 @@
+# 示例：真实的团队配置
+# 这是一个成熟团队的实际配置参考。
+
+team:
+  name: "平台工程组"
+  lead: "@alice-engineer"
+  slack_channel: "#platform-eng"
+
+tech_stack:
+  languages:
+    - name: go
+      version: "1.22"
+      profile: backend
+    - name: typescript
+      version: "5.4"
+      profile: frontend
+  frameworks:
+    - name: gin
+      usage: "HTTP API 框架"
+    - name: react
+      usage: "Web 前端组件"
+    - name: nextjs
+      usage: "SSR 页面和路由"
+  database:
+    - name: postgres
+      version: "16"
+      usage: "主关系型存储"
+    - name: redis
+      version: "7"
+      usage: "缓存、限流、Session"
+  infra:
+    - name: docker
+      usage: "容器化"
+    - name: kubernetes
+      usage: "容器编排"
+    - name: terraform
+      usage: "基础设施即代码"
+    - name: helm
+      usage: "K8s 包管理"
+  testing:
+    - name: go test
+      usage: "单元和集成测试"
+    - name: testify
+      usage: "断言和 Mock"
+    - name: jest
+      usage: "前端单元测试"
+    - name: playwright
+      usage: "端到端浏览器测试"
+
+conventions:
+  naming:
+    variables: camelCase
+    constants: UPPER_SNAKE_CASE
+    types: PascalCase
+    files: kebab-case
+    packages: lowercase
+    interfaces: PascalCase（仅 TS 加 I 前缀）
+  branching:
+    strategy: trunk-based
+    main_branch: main
+    feature_prefix: feat/
+    max_branch_age_days: 3
+  commit_style:
+    format: conventional-commits
+    types: [feat, fix, docs, refactor, test, chore, perf, ci, revert]
+    scope_required: true
+    max_subject_length: 72
+  code_style:
+    go:
+      formatter: gofmt
+      linter: golangci-lint
+      config: .golangci.yml
+    typescript:
+      formatter: prettier
+      linter: eslint
+      config: .eslintrc.json
+  directory_layout: standard-go-layout
+
+design_patterns:
+  architecture: "整洁架构"
+  preferred:
+    - pattern: repository
+      rationale: "将领域逻辑与数据访问层解耦，便于替换实现和 Mock 测试"
+      example: "internal/repository/user_repo.go"
+    - pattern: factory
+      rationale: "集中管理复杂对象创建，确保对象状态合法"
+    - pattern: middleware
+      rationale: "清晰分离横切关注点（认证、日志、限流、链路追踪）"
+    - pattern: dependency-injection
+      rationale: "所有依赖显式传递，无需全局状态即可单元测试"
+    - pattern: option-pattern
+      rationale: "灵活的配置，配合合理默认值，Go 函数式选项模式"
+    - pattern: circuit-breaker
+      rationale: "下游服务不健康时防止级联故障"
+  avoid:
+    - pattern: singleton
+      rationale: "隐式全局状态，无法隔离测试，隐藏依赖关系"
+      alternative: "通过 wire 或手动 DI 进行依赖注入，按作用域管理生命周期"
+    - pattern: god-object
+      rationale: "超过 500 行的文件变得难以维护，违反单一职责"
+      alternative: "拆分为职责聚焦的领域服务，通过清晰接口交互"
+    - pattern: global-mutable-state
+      rationale: "竞态条件，测试顺序依赖，隐式耦合"
+      alternative: "通过构造函数显式传递依赖，或通过 context 传递"
+    - pattern: init-side-effects
+      rationale: "隐式初始化顺序，难以推理启动过程，隐藏失败"
+      alternative: "在 main() 或专用 bootstrap 函数中显式初始化"
+
+pitfalls:
+  - rule: "禁止在 Handler 或 Service 中直接使用原生 SQL"
+    reason: "绕过迁移追踪，容易 SQL 注入，与数据库 schema 紧耦合"
+    alternative: "使用 Repository 模式 + 参数化查询，通过 query builder 或 ORM"
+    severity: critical
+    category: security
+
+  - rule: "禁止提交 .env 文件或任何含密钥的文件"
+    reason: "密钥泄露到版本控制，即使私有仓库历史也持久存在"
+    alternative: "使用 .env.example 模板，实际值存放在 Vault 或 CI/CD 密钥管理"
+    severity: critical
+    category: security
+
+  - rule: "禁止创建 goroutine 时不使用 context 取消或错误处理"
+    reason: "超时/取消时 goroutine 泄漏，资源永不释放，内存泄漏"
+    alternative: "使用 errgroup.Group + context，或始终 defer 清理机制"
+    severity: critical
+    category: reliability
+
+  - rule: "禁止对客户端校验错误返回 HTTP 500"
+    reason: "混淆监控告警（500 = 服务端错误），误导客户端错误分类"
+    alternative: "返回 400 + 结构化错误体，包含字段级错误信息"
+    severity: warning
+    category: api-design
+
+  - rule: "禁止在多次写操作时跳过数据库事务"
+    reason: "部分写入导致数据不一致状态，失败时无回滚"
+    alternative: "将所有多次写操作包裹在事务中，遇错即回滚"
+    severity: critical
+    category: data-integrity
+
+  - rule: "禁止在生产代码中使用 fmt.Println 做日志"
+    reason: "无结构化输出，无日志级别，无关联 ID，无法过滤或检索"
+    alternative: "使用 zap 或 slog 进行结构化日志（键值对）+ context 关联 ID"
+    severity: warning
+    category: reliability
+
+  - rule: "禁止用 _（空白标识符）忽略错误，除非有明确注释说明原因"
+    reason: "静默失败，很久之后才暴露，极难调试"
+    alternative: "始终处理错误。如确需忽略，添加注释解释原因"
+    severity: critical
+    category: reliability
+
+  - rule: "禁止跳过完整测试套件部署到生产环境"
+    reason: "回归风险，测试套件的存在是有原因的"
+    alternative: "CI 流水线强制测试检查；禁止使用 --skip-checks 标志"
+    severity: critical
+    category: testing
+
+ci_cd:
+  pipeline_tool: github-actions
+  required_checks:
+    - lint
+    - test
+    - build
+    - security-scan
+  branch_protection:
+    main:
+      require_reviews: 1
+      require_status_checks: true
+      require_linear_history: true
+      dismiss_stale_reviews: true
+  deployment:
+    strategy: blue-green
+    environments:
+      - staging
+      - production
+    auto_deploy_staging: true
+    require_approval_production: true
+
+onboarding:
+  setup_steps:
+    - "安装 Go 1.22+ 和 Node 20+（使用 asdf 或 nvm 管理版本）"
+    - "克隆仓库：`git clone git@github.com:org/repo.git`"
+    - "运行 `make setup` 安装工具链（golangci-lint、wire 等）"
+    - "复制 .env.example 为 .env 并填写本地值"
+    - "运行 `docker compose up -d` 启动本地 Postgres 和 Redis"
+    - "运行 `make dev` 以开发模式启动 API 和前端"
+    - "运行 `make test` 验证一切正常"
+  key_docs:
+    - ARCHITECTURE.md
+    - CODING-STANDARDS.md
+    - PITFALLS.md
+  buddy_system: true
+  first_task: "挑选一个标有 `good-first-issue` 的工单"

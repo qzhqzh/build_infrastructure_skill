@@ -1,0 +1,26 @@
+# {{project_name}}
+
+> {{project_description}}
+
+## 快速开始
+
+{{setup_steps}}
+
+## 技术栈
+
+{{tech_stack_summary}}
+
+## 文档
+
+- [架构设计](ARCHITECTURE.md)
+- [编码规范](CODING-STANDARDS.md)
+- [入职指南](ONBOARDING.md)
+- [已知踩坑](PITFALLS.md)
+- [决策日志](DECISION-LOG.md)
+
+## 团队
+
+| 角色   | 联系方式          |
+|--------|-------------------|
+| 负责人 | {{team_lead}}     |
+| 频道   | {{slack_channel}} |

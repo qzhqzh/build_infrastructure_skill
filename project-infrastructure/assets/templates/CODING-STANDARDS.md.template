@@ -1,0 +1,52 @@
+# 编码规范
+
+## 命名规范
+
+| 元素     | 规则              | 示例               |
+|----------|-------------------|--------------------|
+{{naming_table}}
+
+## Git 工作流
+
+**策略：** {{branching_strategy}}
+
+{{branching_details}}
+
+## 提交消息
+
+**格式：** {{commit_format}}
+
+{{commit_examples}}
+
+### 规则
+
+- 主题行最大长度：{{max_subject_length}} 字符
+- {{scope_requirement}}
+
+## 代码风格工具
+
+{{code_style_tools}}
+
+## 设计模式
+
+### 推荐模式
+
+{{preferred_patterns_docs}}
+
+### 禁用模式
+
+{{avoided_patterns_docs}}
+
+## 文档规范
+
+- 公共函数必须有文档注释
+- README.md 必须保持更新
+- 架构决策记录在 DECISION-LOG.md 中
+
+## 测试规范
+
+{{testing_standards}}
+
+- 单元测试与源码文件同目录
+- 集成测试放在 `tests/` 或 `*_test.go`
+- 端到端测试放在专用测试套件

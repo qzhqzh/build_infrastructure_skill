@@ -1,0 +1,47 @@
+# 架构设计
+
+## 概述
+
+- **架构风格：** {{architecture_style}}
+- **最后更新：** {{date}}
+
+## 设计决策
+
+{{preferred_patterns}}
+
+## 反模式（避免使用）
+
+{{avoided_patterns}}
+
+## 技术栈
+
+{{tech_stack_decisions}}
+
+## 目录结构
+
+```
+{{directory_structure}}
+```
+
+{{directory_explanation}}
+
+## 核心设计原则
+
+1. **单一职责** — 每个模块/组件只有一个变更理由
+2. **显式依赖** — 无隐式全局变量或单例
+3. **测试优先** — 为测试而设计，而非事后补充
+4. **快速失败** — 在边界校验，尽早报错
+
+## 横切关注点
+
+### 错误处理
+
+{{error_handling_strategy}}
+
+### 日志
+
+{{logging_strategy}}
+
+### 配置
+
+{{config_strategy}}
