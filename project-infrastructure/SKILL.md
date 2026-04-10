@@ -1,5 +1,5 @@
 ---
-name: project-infrastructure
+name: infra
 description: >
   初始化、脚手架化、审计和维护项目基础设施，以确保团队在技术栈、编码规范、
   设计模式和工程边界方面的一致性。当用户需要以下操作时使用此 skill：
